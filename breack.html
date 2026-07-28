@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeechBlock Break</title>
+    <style>
+        :root {
+            --bg: #08101a;
+            --panel: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.14);
+            --accent: #70e0d0;
+            --text: #e8f0f8;
+            --muted: #95a7ba;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, rgba(112, 224, 208, 0.18), transparent 20%),
+                linear-gradient(180deg, #07111b 0%, #0f1722 100%);
+            color: var(--text);
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        main {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 32px 24px 56px;
+            display: grid;
+            gap: 26px;
+        }
+
+        header {
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            letter-spacing: 0.02em;
+            color: var(--accent);
+        }
+
+        h2 {
+            margin: 16px 0 0;
+            font-size: 1.2rem;
+            color: var(--text);
+        }
+
+        .lead {
+            margin: 16px auto 0;
+            max-width: 720px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 28px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        #timer {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            margin: 24px auto;
+            text-align: center;
+            letter-spacing: 0.02em;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            justify-items: center;
+        }
+
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 16px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #061113;
+            background: linear-gradient(135deg, #70e0d0, #4bb5c9);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            box-shadow: 0 18px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        button:hover,
+        button:focus {
+            transform: translateY(-1px);
+            outline: none;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .panel {
+            display: grid;
+            gap: 16px;
+            color: var(--muted);
+        }
+
+        .link-card {
+            display: block;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-decoration: none;
+            color: var(--text);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .link-card:hover {
+            transform: translateY(-1px);
+            border-color: rgba(112, 224, 208, 0.35);
+        }
+
+        .link-card strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .small {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        #breakSite {
+            display: none;
+            width: 100%;
+            min-height: 620px;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            background: #0a141f;
+        }
+
+        @media (max-width: 640px) {
+            main {
+                padding: 24px 18px 42px;
+            }
+
+            #breakSite {
+                min-height: 460px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main>
+        <header>
+            <h1>🛡 LeechBlock Break</h1>
+            <h2>Take a calm pause before returning to distraction.</h2>
+            <p class="lead">This page is designed to keep your break intentional. Use the timer, explore a soothing activity, and come back refreshed.</p>
+        </header>
+
+        <section class="card">
+            <div class="panel">
+                <p><strong>Break length:</strong> 30 minutes</p>
+                <p><strong>Do this first:</strong> Stand up, stretch your body, and take three slow breaths.</p>
+            </div>
+
+            <div id="timer" aria-live="polite">30:00</div>
+
+            <div class="actions">
+                <button type="button" id="openActivity" onclick="randomBreak()">🎲 Open Break Activity</button>
+                <button type="button" id="showSites" onclick="toggleActivityList()">🔗 Show activity options</button>
+            </div>
+        </section>
+
+        <section class="card" id="activityPanel" style="display:none;">
+            <h2 style="margin-top:0; color:#c0f2e7; font-size:1.2rem;">Recommended break activities</h2>
+            <div class="panel">
+                <a class="link-card" href="https://thequietplaceproject.xyz/thequietplace" target="_blank" rel="noreferrer noopener">
+                    <strong>Quiet Place</strong>
+                    <span class="small">A calming screen to slow your mind and breathe.</span>
+                </a>
+                <a class="link-card" href="https://www.pixelthoughts.co/app/" target="_blank" rel="noreferrer noopener">
+                    <strong>Pixel Thoughts</strong>
+                    <span class="small">One-minute meditation to reset before you return.</span>
+                </a>
+                <a class="link-card" href="https://www.rainymood.com/" target="_blank" rel="noreferrer noopener">
+                    <strong>Rainy Mood</strong>
+                    <span class="small">Soft rain sounds for a peaceful break.</span>
+                </a>
+            </div>
+            <p class="small">If the embed does not load, open one of the links in a new tab.</p>
+        </section>
+
+        <iframe id="breakSite" title="Break activity site"></iframe>
+
+        <script>
+            const initialTime = 30 * 60;
+            let time = initialTime;
+            const timerElement = document.getElementById("timer");
+            const activityPanel = document.getElementById("activityPanel");
+            const openActivityButton = document.getElementById("openActivity");
+
+            const sites = [
+                "https://thequietplaceproject.xyz/thequietplace",
+                "https://www.pixelthoughts.co/app/",
+                "https://www.rainymood.com/"
+            ];
+
+            function formatTime(seconds) {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+            }
+
+            function updateTimer() {
+                timerElement.textContent = formatTime(time);
+
+                if (time < 0) {
+                    clearInterval(timerInterval);
+                    timerElement.textContent = "Break finished!";
+                    openActivityButton.disabled = true;
+                }
+            }
+
+            const timerInterval = setInterval(() => {
+                updateTimer();
+                time--;
+            }, 1000);
+
+            function randomBreak() {
+                const chosen = sites[Math.floor(Math.random() * sites.length)];
+                const frame = document.getElementById("breakSite");
+                frame.src = chosen;
+                frame.style.display = "block";
+                activityPanel.style.display = "block";
+                setTimeout(() => frame.scrollIntoView({ behavior: "smooth" }), 500);
+            }
+
+            function toggleActivityList() {
+                activityPanel.style.display = activityPanel.style.display === "none" ? "block" : "none";
+                activityPanel.scrollIntoView({ behavior: "smooth" });
+            }
+        </script>
+
+</body>
+
+</html>
